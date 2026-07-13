@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refort Works | 広島の住宅リフォーム・店舗改修・総合施工会社</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-amber-100 selection:text-slate-900">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white py-4 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center">
+        <!-- Logo -->
+        <a href="#" class="block focus:outline-none">
+          <img src="image.png" alt="Refort Works" id="logo-img" class="h-10 md:h-12 w-auto object-contain" onerror="fallbackLogo()">
+          <div id="logo-text" class="hidden flex items-center gap-2">
+            <div class="w-8 h-8 rounded flex items-center justify-center text-white font-bold text-xl" style="background-color: #0A1128">R</div>
+            <span class="text-xl font-bold tracking-wider leading-none" style="color: #0A1128">REFORT WORKS</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+          <a href="#about-mind" class="text-sm font-bold text-slate-700 hover:text-amber-600 transition-colors">私たちの想い</a>
+          <a href="#about" class="text-sm font-bold text-slate-700 hover:text-amber-600 transition-colors">仕事へのこだわり</a>
+          <a href="#promises" class="text-sm font-bold text-slate-700 hover:text-amber-600 transition-colors">選ばれる理由</a>
+          <a href="#services" class="text-sm font-bold text-slate-700 hover:text-amber-600 transition-colors">対応工事</a>
+          <a href="#portfolio" class="text-sm font-bold text-slate-700 hover:text-amber-600 transition-colors">施工実績</a>
+          <a href="#contact" class="bg-[#06C755] hover:bg-[#05b34c] text-white px-6 py-2.5 rounded-full font-bold flex items-center gap-2 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+            <i data-lucide="message-circle" class="w-[18px] h-[18px]"></i>
+            LINE相談
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="lg:hidden flex items-center">
+          <button onclick="toggleMenu()" class="text-slate-900 hover:text-amber-600 focus:outline-none p-2">
+            <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 shadow-xl absolute w-full">
+      <div class="px-4 pt-2 pb-6 space-y-2">
+        <a href="#about-mind" onclick="toggleMenu()" class="block px-3 py-3 text-base font-bold text-slate-700 hover:text-amber-600 hover:bg-slate-50 rounded-md">私たちの想い</a>
+        <a href="#about" onclick="toggleMenu()" class="block px-3 py-3 text-base font-bold text-slate-700 hover:text-amber-600 hover:bg-slate-50 rounded-md">仕事へのこだわり</a>
+        <a href="#promises" onclick="toggleMenu()" class="block px-3 py-3 text-base font-bold text-slate-700 hover:text-amber-600 hover:bg-slate-50 rounded-md">選ばれる理由</a>
+        <a href="#services" onclick="toggleMenu()" class="block px-3 py-3 text-base font-bold text-slate-700 hover:text-amber-600 hover:bg-slate-50 rounded-md">対応工事</a>
+        <a href="#portfolio" onclick="toggleMenu()" class="block px-3 py-3 text-base font-bold text-slate-700 hover:text-amber-600 hover:bg-slate-50 rounded-md">施工実績</a>
+        <div class="pt-4">
+          <a href="#contact" onclick="toggleMenu()" class="w-full bg-[#06C755] text-white px-4 py-4 rounded-md font-bold flex items-center justify-center gap-2 shadow-md">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            LINEで無料相談
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 border-b-8 border-amber-600" style="background-color: #0A1128">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[#C19A5B] text-sm font-bold mb-6 backdrop-blur-sm">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>広島市を中心に、広島県全域対応</span>
+        </div>
+        
+        <!-- 3秒で伝わるメインキャッチ -->
+        <p class="text-lg md:text-2xl font-bold text-[#C19A5B] mb-2">住宅リフォームから店舗改修まで。</p>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4 tracking-tight">
+          お客様の「こうしたい」を<br class="sm:hidden">形にします。
+        </h1>
+        <p class="text-sm md:text-base font-semibold text-slate-300 mb-8 tracking-wider">
+          ご相談から施工管理まで代表が直接対応。建築業界20年以上の経験を活かし、住まいづくりから店舗づくりまで幅広く対応しています。
+        </p>
+        
+        <!-- 誠実・信頼を重視した説明文 -->
+        <div class="mb-10 text-base md:text-lg text-slate-200 leading-relaxed font-medium bg-white/5 border border-white/10 p-5 rounded-xl">
+          建築業界20年以上。住宅リフォームから店舗改修まで、お客様一人ひとりの理想に寄り添った施工を行っています。品質・スピード・丁寧さを大切にし、安心して任せていただける仕事を心掛けています。
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#contact" class="bg-[#06C755] hover:bg-[#05b34c] text-white px-8 py-4 rounded-md font-bold text-lg flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-[#06C755]/20">
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+            LINEで無料相談・見積り
+          </a>
+          <a href="#portfolio" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 px-8 py-4 rounded-md font-bold text-lg flex items-center justify-center gap-2 transition-all">
+            施工事例を見る
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+        </div>
+        
+        <div class="mt-8 flex items-center gap-2 text-[#C19A5B] text-sm font-bold">
+          <i data-lucide="check-circle-2" class="w-[18px] h-[18px]"></i>
+          <span>網戸張替えから大規模リノベーション、店舗の開業工事まで柔軟に対応いたします。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新設セクション：お客様の想いを形にします -->
+  <section id="about-mind" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-[#C19A5B] font-bold tracking-wider text-sm mb-2 block font-mono">Our Vision</span>
+      <h2 class="text-3xl font-bold text-slate-900 mb-6">お客様の想いを形にします</h2>
+      <div class="w-16 h-1 bg-[#C19A5B] mx-auto mb-8"></div>
+      <p class="text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-6">
+        私たちは単に工事をするだけの会社ではありません。<br>
+        住まいのお悩みも、店舗開業の夢も、お客様一人ひとりの想いに寄り添いながら形にしていきます。
+      </p>
+      <p class="text-base md:text-lg text-slate-700 font-semibold mb-8">
+        「もっと暮らしやすくしたい」「こんなお店を作りたい」<br class="hidden sm:block">
+        どんな小さな「こうしたい」でも、まずはお気軽にご相談ください。
+      </p>
+      <a href="#contact" class="inline-flex items-center gap-2 text-[#C19A5B] hover:text-amber-700 font-bold transition-colors">
+        相談窓口（LINE・お電話）へ進む <i data-lucide="chevron-right" class="w-5 h-5"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 仕事へのこだわり Section (Philosophy) -->
+  <section id="about" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-[#C19A5B] font-bold tracking-wider text-sm mb-2 block font-mono">Our Policy</span>
+        <h2 class="text-3xl font-bold text-slate-900">Refort Worksの仕事へのこだわり</h2>
+        <div class="w-16 h-1 bg-[#C19A5B] mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- こだわり 1 -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-[#0A1128] text-[#C19A5B] flex items-center justify-center">
+                <i data-lucide="eye-off" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">見えない部分こそ丁寧に</h3>
+            </div>
+            <p class="text-slate-600 leading-relaxed text-sm md:text-base mb-4">
+              私たちは完成後に見えなくなる部分こそ、最も重要であると考えます。<br>壁の内部の配管・下地補強や下地処理はもちろん、工事期間中の養生、整理整頓、終業時の清掃、そしてご近所様へのご挨拶や配慮など、当たり前のことを徹底して丁寧に行います。
+            </p>
+          </div>
+          <p class="text-xs text-[#C19A5B] font-bold">※当たり前の徹底が、長く愛される品質を作ります</p>
+        </div>
+
+        <!-- こだわり 2 -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-[#0A1128] text-[#C19A5B] flex items-center justify-center">
+                <i data-lucide="heart" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">自分の家、自分の店だと思って施工します</h3>
+            </div>
+            <p class="text-slate-600 leading-relaxed text-sm md:text-base mb-4">
+              私たちは常に「もしこれが自分の家だったら」「もしこれが自分の店だったら、どんな施工をしてほしいか」という当事者の視点を持ち、一つひとつの工事に向き合っています。見えなくなる部分こそ美しく。手を抜かない、絶対にごまかさない。それがRefort Worksの根本にある不変の考え方です。
+            </p>
+          </div>
+          <p class="text-xs text-[#C19A5B] font-bold">※「自分ごと」として向き合うからこそ、妥協は生まれません</p>
+        </div>
+
+        <!-- こだわり 3 -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-[#0A1128] text-[#C19A5B] flex items-center justify-center">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">品質とスピードの両立</h3>
+            </div>
+            <p class="text-slate-600 leading-relaxed text-sm md:text-base mb-4">
+              工事の品質が良いのはプロとして大前提ですが、必要以上に時間が長引くことは、お客様の生活や店舗運営に大きな負担をかけてしまいます。高い施工品質を守りながら、できる限りスムーズかつ無駄のない効率的な施工計画と工期短縮を心掛けています。
+            </p>
+          </div>
+          <p class="text-xs text-[#C19A5B] font-bold">※プロの段取り力で、お客様の負担を最小限に抑えます</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 選ばれる理由 Section (9 Strengths with icons) -->
+  <section id="promises" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-[#C19A5B] font-bold tracking-wider text-sm mb-2 block font-mono">Our Strengths</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Refort Worksが選ばれる理由</h2>
+        <div class="w-16 h-1 bg-[#C19A5B] mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        
+        <!-- 1 -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex items-start gap-4 shadow-sm">
+          <div class="p-3 rounded-lg bg-amber-50 text-amber-600 flex-shrink-0">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">建築業界20年以上</h3>
+            <p class="text-slate-500 text-xs md:text-sm">数々の住宅・店舗施工を行ってきた確かな知識と技術力で、最適な改修工法をご提案します。</p>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex items-start gap-4 shadow-sm">
+          <div class="p-3 rounded-lg bg-amber-50 text-amber-600 flex-shrink-0">
+            <i data-lucide="user-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">代表が直接対応</h3>
+            <p class="text-slate-500 text-xs md:text-sm">ご相談・調査から施工管理まで代表の海田が一気通貫で責任対応。伝達ミスによる失敗を防ぎます。</p>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex items-start gap-4 shadow-sm">
+          <div class="p-3 rounded-lg bg-amber-50 text-amber-600 flex-shrink-0">
+            <i data-lucide="home" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">住宅リフォームから店舗改修まで対応</h3>
+            <p class="text-slate-500 text-xs md:text-sm">マンションリノベ、各種サロン、飲食業テナント、オフィス等、構造を問わない幅広い実績を有します。</p>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex items-start gap-4 shadow-sm">
+          <div class="p-3 rounded-lg bg-amber-50 text-amber-600 flex-shrink-0">
+            <i data-lucide="wrench" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">小さな修理から大型改修まで対応</h3>
+            <p class="text-slate-500 text-xs md:text-sm">網戸一枚の張替えや、棚の設置、店舗の部分補修から全面工事まで、規模に関わらず喜んで承ります。</p>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex items-start gap-4 shadow-sm">
+          <div class="p-3 rounded-lg bg-amber-50 text-amber-600 flex-shrink-0">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">現場の整理整頓・清掃を徹底</h3>
+            <p class="text-slate-500 text-xs md:text-sm">清潔な現場は良い仕事の基本。整理整頓、日々の適切な清掃をすべての現場で徹底します。</p>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex items-start gap-4 shadow-sm">
+          <div class="p-3 rounded-lg bg-amber-50 text-amber-600 flex-shrink-0">
+            <i data-lucide="shield" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">養生や近隣配慮を重視</h3>
+            <p class="text-slate-500 text-xs md:text-sm">大切な建物にキズをつけない丁寧な養生はもちろん、ご近所様へ誠実に挨拶とご説明をいたします。</p>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex items-start gap-4 shadow-sm">
+          <div class="p-3 rounded-lg bg-amber-50 text-amber-600 flex-shrink-0">
+            <i data-lucide="thumbs-up" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">不要な工事を勧めない</h3>
+            <p class="text-slate-500 text-xs md:text-sm">「今本当にリフォームが必要か」を職人の目で正直に診断。無駄な追加料金・プランは提示しません。</p>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex items-start gap-4 shadow-sm">
+          <div class="p-3 rounded-lg bg-amber-50 text-amber-600 flex-shrink-0">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">品質とスピードを両立</h3>
+            <p class="text-slate-500 text-xs md:text-sm">効率的かつ確かな工程を組み、お約束どおりスムーズに美しい状態でお引き渡しいたします。</p>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex items-start gap-4 shadow-sm">
+          <div class="p-3 rounded-lg bg-amber-50 text-amber-600 flex-shrink-0">
+            <i data-lucide="globe" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1">広島県全域対応</h3>
+            <p class="text-slate-500 text-xs md:text-sm">広島市を中心に広範囲でカバー。フットワークの軽さを備えた地元のパートナーとして動きます。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 animate-fade-in" style="background-color: #0A1128">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-[#C19A5B] font-bold tracking-wider text-sm mb-2 block font-mono">Services</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">対応工事一覧</h2>
+        <p class="text-slate-300 text-sm md:text-base max-w-2xl mx-auto">
+          住まいの小さなお悩み解決から、理想をオーダーメイドで叶える店舗デザイン・設計・施工管理まで幅広く一括対応いたします。
+        </p>
+        <div class="w-16 h-1 bg-[#C19A5B] mx-auto mt-6"></div>
+      </div>
+
+      <!-- カテゴリー別 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        
+        <!-- 住宅向け -->
+        <div class="bg-white/5 p-6 rounded-xl border border-white/10 shadow-lg">
+          <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2 border-b border-white/10 pb-3">
+            <i data-lucide="home" class="text-amber-500"></i> 住宅リフォーム・内装工事
+          </h3>
+          <div class="grid grid-cols-2 gap-3" id="residential-services"></div>
+          <div class="mt-4 p-4 bg-white/5 rounded border border-white/10 text-xs text-slate-300">
+            <strong class="text-amber-400 block mb-1">オーダーメイド施工</strong>
+            お客様のライフスタイルや将来設計に合わせた、暮らしやすいオーダーメイドの空間づくりを行います。
+          </div>
+        </div>
+
+        <!-- 店舗向け -->
+        <div class="bg-white/5 p-6 rounded-xl border border-white/10 shadow-lg">
+          <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2 border-b border-white/10 pb-3">
+            <i data-lucide="store" class="text-amber-500"></i> 店舗・テナント・オフィス工事
+          </h3>
+          <div class="grid grid-cols-2 gap-3" id="commercial-services"></div>
+          <div class="mt-4 p-4 bg-white/5 rounded border border-white/10 text-xs text-slate-300">
+            <strong class="text-amber-400 block mb-1">オーナー様へ寄り添う開業支援</strong>
+            コンセプト、予算、ターゲット層に応じた「想い」を引き立てる店舗設計・施工をご提案します。
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Owners Specialized Section -->
+  <section id="store-owners" class="py-20 bg-slate-100 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white p-8 md:p-12 rounded-2xl border border-slate-200 shadow-md">
+        <span class="text-[#C19A5B] font-bold tracking-wider text-sm mb-2 block font-mono">For Store Owners</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6">店舗オーナー様・開業される方へ</h2>
+        <div class="w-16 h-1 bg-[#C19A5B] mb-8"></div>
+        
+        <div class="space-y-6 text-slate-700 leading-relaxed text-sm md:text-base">
+          <p>
+            当店はこれまで数多くの理美容サロン（美容院、ネイル、マツエク）、居酒屋や各種飲食店、さらにテナントビルやオフィスの内装工事に携わってまいりました。
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+            <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+              <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <i data-lucide="check" class="text-amber-600"></i> 無駄のない最適な導線設計
+              </h4>
+              <p class="text-xs text-slate-600">施術スタッフ様・ホールスタッフ様の日常動作や、給排水設備（シャンプー台・厨房）の位置などを考慮し、効率よく営業できるレイアウトをご提案します。</p>
+            </div>
+            <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+              <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <i data-lucide="check" class="text-amber-600"></i> 営業への影響を最小限に
+              </h4>
+              <p class="text-xs text-slate-600">定休日や夜間作業の調整など、営業活動のロスを最小限にするスピーディーな工期管理でテナント改修を行います。</p>
+            </div>
+          </div>
+          <p>
+            デザイン力・施工力に徹底してこだわり、無駄を削ぎ落とした現場管理をいたします。現場を熟知する代表が直接お話を聞き、直接施工管理いたしますので、ご希望のデザインや予算、コンセプトを無駄なく確実に現場へと落とし込めます。
+          </p>
+          <p class="font-bold text-slate-900">
+            お見積りの比較（相見積もり）や、一部分だけのスピード補修・什器のカスタムなども丁寧にお応えします。ぜひ一度お問い合わせください。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="text-[#C19A5B] font-bold tracking-wider text-sm mb-2 block font-mono">Portfolio</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900">施工実績のご紹介</h2>
+        <div class="w-16 h-1 bg-[#C19A5B] mx-auto mt-6 mb-8"></div>
+        <p class="text-slate-600">
+          広島県内における住宅リフォームおよび店舗改修の施工実績です。<br class="hidden md:block">
+          画像なしの実例紹介形式で、誠実に実績をご報告いたします。
+        </p>
+      </div>
+
+      <!-- カテゴリタブ (10の代表的カテゴリに対応) -->
+      <div class="flex flex-wrap justify-center gap-2 mb-10">
+        <button onclick="filterPortfolio('all')" id="btn-all" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm bg-slate-900 text-white shadow-sm transition-all">すべて表示</button>
+        <button onclick="filterPortfolio('house-renov')" id="btn-house-renov" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">マンションリノベ</button>
+        <button onclick="filterPortfolio('house-reform')" id="btn-house-reform" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">戸建リフォーム</button>
+        <button onclick="filterPortfolio('salon')" id="btn-salon" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">各種サロン</button>
+        <button onclick="filterPortfolio('restaurant')" id="btn-restaurant" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">飲食店・居酒屋</button>
+        <button onclick="filterPortfolio('office-tenant')" id="btn-office-tenant" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">オフィス・テナント</button>
+        <button onclick="filterPortfolio('apart')" id="btn-apart" class="px-4 py-2 rounded-full font-bold text-xs md:text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">新築アパート</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="portfolio-grid"></div>
+    </div>
+  </section>
+
+  <!-- Leader Profile & Message -->
+  <section id="about-leader" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        
+        <!-- About Section -->
+        <div>
+          <h2 class="text-3xl font-bold mb-8 text-slate-900">代表あいさつ</h2>
+          <div class="mb-6 border-l-4 pl-4" style="border-color: #C19A5B">
+            <p class="text-slate-500 text-sm font-bold mb-1">Refort Works 代表</p>
+            <p class="text-2xl font-bold text-slate-900 tracking-widest">海田 善至</p>
+          </div>
+          <div class="space-y-6 text-slate-700 text-base leading-relaxed">
+            <p>
+              私はこれまで、マンションリノベーション、店舗改修、新築アパート工事、内装工事全般など、多岐にわたる現場の最前線で多くの施工に携わってまいりました。<br>
+              Refort Worksは、安直な安売り業者でもなければ、高額すぎる予算を提示する高級路線の会社でもありません。お客様が心から満足できる「品質・価格・安心のベストバランス」を提案する会社です。
+            </p>
+            <p>
+              大きな組織ではないからこそ、無駄のない密接な連携が可能です。<strong class="font-bold border-b text-[#C19A5B]" style="border-color: #C19A5B">ご相談・現地調査・お見積り・実際の施工管理</strong>に至らまで、20年以上の現場経験を持つ代表である私が直接担当いたします。
+            </p>
+            <p>
+              お客様が心に思い描く理想や不便を解決するため、我が家を修繕する時と同じ、細部まで一切妥協しない総合施工会社として、広島の皆様に愛される誠実な仕事を徹底してまいります。
+            </p>
+            <p class="font-bold text-slate-900 p-4 rounded-lg" style="background-color: #FDF7ED">
+              クロス張替え1枚から全面改装、店舗の開業工事まで、どんなことでも気兼ねなくご相談ください。
+            </p>
+          </div>
+        </div>
+
+        <!-- Area Section -->
+        <div id="area" class="bg-white p-8 md:p-10 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-slate-900">
+            <i data-lucide="map-pin" class="text-[#C19A5B]"></i>
+            対応エリア
+          </h2>
+          <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-6 leading-tight pb-4 border-b border-slate-200">
+            広島市を中心に、<br>広島県全域対応
+          </h3>
+          <p class="text-slate-700 leading-relaxed mb-6 font-medium">
+            広島市（西区・中区・東区・南区・安佐南区・安佐北区・佐伯区）、廿日市市、大竹市、呉市、東広島市など、広島県全域にフットワーク良くお伺いいたします。
+          </p>
+          <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 flex items-start gap-3">
+            <i data-lucide="message-circle" class="w-5 h-5 flex-shrink-0 mt-0.5 text-[#C19A5B]"></i>
+            <p class="text-sm text-slate-600">
+              エリア外のお近くの地域につきましても、ご相談内容に応じて柔軟に対応できる場合がございます。まずは一度お気軽にお声掛けください。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section id="contact" class="py-24 relative overflow-hidden" style="background-color: #0A1128">
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">お気軽にご相談ください</h2>
+      <p class="text-slate-300 mb-10 text-base md:text-lg font-medium">
+        代表の海田が直接丁寧にお答えします。<br class="hidden md:block">
+        「大体いくらくらいかかる？」「相見積もりを取りたい」「他社で断られた小さな補修」なども大歓迎です。
+      </p>
+
+      <div class="max-w-2xl mx-auto space-y-6">
+        <!-- LINE -->
+        <div class="bg-white border-4 border-[#06C755] shadow-xl p-8 md:p-10 rounded-2xl relative overflow-hidden text-left">
+          <div class="absolute top-0 right-0 bg-[#06C755] text-white text-sm font-bold px-4 py-1.5 rounded-bl-lg">24時間受付・おすすめ</div>
+          <div class="flex flex-col md:flex-row items-center gap-6 mt-2">
+            <div class="w-20 h-20 bg-[#06C755] rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+              <i data-lucide="message-circle" class="w-10 h-10 text-white"></i>
+            </div>
+            <div class="text-center md:text-left flex-1">
+              <h3 class="text-2xl font-bold text-slate-900 mb-2">LINEで無料相談</h3>
+              <p class="text-slate-600 text-sm mb-4 font-medium">現在の様子をスマホでパシャリと撮影して送るだけ。<br class="hidden md:block">こちらからの強引な営業はございませんので、安心してお問い合わせください。</p>
+              <a href="https://line.me" target="_blank" class="w-full md:w-auto inline-flex bg-[#06C755] hover:bg-[#05b34c] text-white py-3.5 px-8 rounded-full font-bold text-lg transition-colors items-center justify-center gap-2 shadow-md">
+                LINEで相談する <i data-lucide="chevron-right" class="w-5 h-5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="bg-white/5 border border-white/10 p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 text-left">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0">
+              <i data-lucide="phone" class="text-[#C19A5B] w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-sm text-slate-300 font-bold">お電話でのご相談はこちら</p>
+              <p class="text-xs text-slate-400">受付時間：9:00〜18:00</p>
+            </div>
+          </div>
+          <a href="tel:09057049868" class="text-2xl font-bold text-white hover:text-amber-400 transition-colors tracking-wider flex items-center gap-2">
+            090-5704-9868
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white pt-16 pb-24 lg:pb-12 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- SEO Block -->
+      <div class="mb-12 text-xs leading-loose border-b border-slate-200 pb-10 text-slate-500">
+        <h4 class="text-slate-800 font-bold text-sm mb-4">広島市を中心に広島県全域で対応するリフォーム・店舗内装・総合施工会社 Refort Works</h4>
+        <p>Refort Works（リフォートワークス）は、広島市を中心に広島県全域で住まい・商空間の価値を最大化する代表直接対応の総合施工会社です。壁紙のクロス張替えや床工事（フローリング）といった部分的な内装工事から、キッチン、洗面リフォーム、トイレリフォームなどの各種設備交換、そして大規模なマンションリノベーションまで高い品質で対応いたします。さらに美容院内装工事、ネイルサロン工事、マツエクサロン工事、飲食店改修、オフィス改修といった店舗改修、アパート・商業ビルの大工工事から、外壁塗装、外壁補修、雨漏り補修まで幅広くカバー。20年以上の豊富な現場実績に基づく細部まで妥協しない丁寧な仕事で、お客様のご期待にお応えします。</p>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="flex flex-col items-center md:items-start gap-4">
+          <img src="image.png" alt="Refort Works" class="h-10 md:h-12 w-auto object-contain" onerror="this.style.display='none'">
+          <p class="text-slate-600 text-sm font-medium text-center md:text-left">
+            代表：海田 善至<br>
+            TEL：090-5704-9868<br>
+            広島市を中心に広島県全域対応
+          </p>
+        </div>
+        <div class="flex gap-6 text-sm font-bold text-slate-600">
+          <a href="#" class="hover:text-amber-600 transition-colors">会社概要</a>
+          <a href="#" class="hover:text-amber-600 transition-colors">プライバシーポリシー</a>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-slate-100 text-center text-slate-500 text-sm">
+        &copy; <span id="current-year"></span> Refort Works. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating LINE Button -->
+  <a href="#contact" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 bg-[#06C755] hover:bg-[#05b34c] text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 group border-2 border-white" aria-label="LINEで相談">
+    <i data-lucide="message-circle" class="w-8 h-8"></i>
+  </a>
+
+  <!-- JavaScript -->
+  <script>
+    // Lucide Iconsの初期化
+    lucide.createIcons();
+
+    // 西暦設定
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // モバイルメニューの開閉
+    function toggleMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // ロゴ画像読み込みエラー時のフォールバック処理
+    function fallbackLogo() {
+      document.getElementById('logo-img').style.display = 'none';
+      document.getElementById('logo-text').classList.remove('hidden');
+    }
+
+    // スクロール時のヘッダー制御
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 20) {
+        navbar.classList.add('shadow-md', 'py-2');
+        navbar.classList.remove('py-4');
+      } else {
+        navbar.classList.remove('shadow-md', 'py-2');
+        navbar.classList.add('py-4');
+      }
+    });
+
+    // 住宅向け対応工事一覧データ（11カテゴリ）
+    const residentialServices = [
+      { name: 'クロス張替え', icon: 'paint-roller' },
+      { name: '床工事 (フローリング)', icon: 'layers' },
+      { name: 'キッチンリフォーム', icon: 'home' },
+      { name: '洗面リフォーム', icon: 'droplets' },
+      { name: 'トイレリフォーム', icon: 'droplets' },
+      { name: 'ユニットバス交換', icon: 'wrench' },
+      { name: 'マンションリノベーション', icon: 'building-2' },
+      { name: '戸建リフォーム全般', icon: 'hammer' },
+      { name: '外壁塗装', icon: 'paint-roller' },
+      { name: '外壁補修', icon: 'shield-check' },
+      { name: '雨漏り補修', icon: 'umbrella' }
+    ];
+
+    // 店舗向け対応工事一覧データ（8カテゴリ）
+    const commercialServices = [
+      { name: '美容院内装工事', icon: 'scissors' },
+      { name: 'ネイルサロン工事', icon: 'sparkles' },
+      { name: 'マツエクサロン工事', icon: 'eye' },
+      { name: '飲食店工事', icon: 'utensils' },
+      { name: '居酒屋工事', icon: 'beer' },
+      { name: 'テナント改修', icon: 'store' },
+      { name: 'オフィス改修', icon: 'building' },
+      { name: '開業支援・設備大工工事', icon: 'hammer' }
+    ];
+
+    // 住宅用サービス出力
+    const resGrid = document.getElementById('residential-services');
+    residentialServices.forEach(s => {
+      resGrid.innerHTML += `
+        <div class="bg-white/5 p-4 rounded border border-white/10 flex items-center gap-3">
+          <i data-lucide="${s.icon}" class="text-[#C19A5B] w-5 h-5 flex-shrink-0"></i>
+          <span class="text-slate-200 text-sm font-medium">${s.name}</span>
+        </div>
+      `;
+    });
+
+    // 店舗用サービス出力
+    const comGrid = document.getElementById('commercial-services');
+    commercialServices.forEach(s => {
+      comGrid.innerHTML += `
+        <div class="bg-white/5 p-4 rounded border border-white/10 flex items-center gap-3">
+          <i data-lucide="${s.icon}" class="text-[#C19A5B] w-5 h-5 flex-shrink-0"></i>
+          <span class="text-slate-200 text-sm font-medium">${s.name}</span>
+        </div>
+      `;
+    });
+
+    // 施工実績データ (ご指定の10大カテゴリーすべて網羅)
+    const works = [
+      { category: 'house-renov', tag: 'マンションリノベーション', title: '室内全面スケルトンリノベーション工事（広島市西区）', desc: '和室の間仕切り壁を取り払い、光が部屋の隅々まで届く明るい広々としたLDKへ改装。お客様の理想の「ライフスタイル」に寄り添い、オーダーメイドの収納造作大工工事も丁寧に行いました。' },
+      { category: 'house-reform', tag: '戸建リフォーム', title: '外壁塗装および水回り3点設備交換改修（廿日市市）', desc: '経年劣化が進んだ一戸建てのキッチン・浴室・洗面リフォームと同時に、外壁のクラック補修および高耐久シリコン塗装を実施。住まい全体の寿命を引き上げる丁寧な職人施工を行いました。' },
+      { category: 'salon', tag: '美容院改装工事', title: 'ヘアサロン 店舗リフレッシュ内装工事（中区）', desc: 'シャンプー台周辺の耐水フロアタイルへの張替え大工工事、ならびに受付・待合ブースの壁面クロス張替えを施工。定休日の時間枠を利用し、スピーディーで営業影響のない工期管理を徹底しました。' },
+      { category: 'salon', tag: 'ネイルサロン工事', title: 'ネイルサロン 新規開業に伴う内装工事（広島市南区）', desc: '限られた坪数の中でスタッフ様とお客様の動線を緻密に設計。白を基調とした、清潔感と温かみのあるオーダーメイドの間仕切り壁および造作手洗いカウンター設置工事を施工いたしました。' },
+      { category: 'salon', tag: 'マツエクサロン工事', title: 'マツエクサロン 個室プライベート空間設置工事（広島市安佐南区）', desc: '施術用ベッド間の防音性とプライバシーを確保するため、軽量鉄骨下地による間仕切りパーテーションと遮音シートを導入。見えない壁の内部こそ妥協せず丁寧に施工。' },
+      { category: 'restaurant', tag: '飲食店改修工事', title: '和食料理店 厨房機器交換・カウンター席大工造作（佐伯区）', desc: '厨房機器一式の新調に伴う床給排水配管の設備工事および耐火不燃ボード張り。さらに、お客様が心地よく過ごせるよう吉野桧を使用した一枚板の木製カウンター大工造作工事を承りました。' },
+      { category: 'restaurant', tag: '居酒屋改修工事', title: '居酒屋 個室増設・照明・床クッションフロア工事（東広島市）', desc: '団体客用の広いお座敷空間を、現在のプライベート重視のニーズに合わせて「半個室」へと改装。壁紙クロスの張替えと高耐久床材の床工事を行い、落ち着きのある商空間へ一新しました。' },
+      { category: 'office-tenant', tag: 'オフィス改修工事', title: 'オフィス 事務所ミーティングルーム設置工事（大竹市）', desc: '既存の執務スペース内に、採光窓付きの軽量アルミパーティションでモダンな会議室を新設。床のタイルカーペット工事およびOA機器用電源の追加電気設備工事も一括管理で行いました。' },
+      { category: 'office-tenant', tag: 'テナント工事', title: 'テナントビル スケルトンからの内装下地工事（呉市）', desc: '何も設備のないコンクリートむき出しの状態から、配管・配線・天井下地・LGS間仕切り壁を完全オーダーメイドで施工。総合施工会社としての強みを活かした高い品質管理を提供。' },
+      { category: 'apart', tag: '新築アパート工事', title: '賃貸アパート（全10戸）内装仕上げ大工工事一式（広島市東区）', desc: '新築アパートの木造下地組みから床フローリング張り、全戸のクロス張替え、各住戸の住宅設備機器一括交換工事を丁寧かつスピーディーに完了させ、施主様へ無事お引き渡ししました。' }
+    ];
+
+    // 実績のレンダリング
+    function renderPortfolio(filter = 'all') {
+      const portfolioGrid = document.getElementById('portfolio-grid');
+      portfolioGrid.innerHTML = '';
+      
+      const filteredWorks = filter === 'all' ? works : works.filter(w => w.category === filter);
+      
+      filteredWorks.forEach(w => {
+        portfolioGrid.innerHTML += `
+          <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 flex flex-col h-full transform hover:scale-[1.01] transition-all">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-xs font-bold px-2 py-1 rounded" style="background-color: #FDF7ED; color: #C19A5B">${w.tag}</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">${w.title}</h3>
+            <p class="text-slate-600 leading-relaxed text-sm mt-auto">${w.desc}</p>
+          </div>
+        `;
+      });
+      lucide.createIcons();
+    }
+
+    // タブの切り替え処理
+    function filterPortfolio(category) {
+      renderPortfolio(category);
+      
+      const buttons = ['all', 'house-renov', 'house-reform', 'salon', 'restaurant', 'office-tenant', 'apart'];
+      buttons.forEach(b => {
+        const btn = document.getElementById(`btn-${b}`);
+        if (b === category) {
+          btn.className = "px-4 py-2 rounded-full font-bold text-xs md:text-sm bg-slate-900 text-white shadow-sm transition-all";
+        } else {
+          btn.className = "px-4 py-2 rounded-full font-bold text-xs md:text-sm bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+        }
+      });
+    }
+
+    // 初期読み込み実行
+    renderPortfolio('all');
+    lucide.createIcons();
+  </script>
+</body>
+</html>
